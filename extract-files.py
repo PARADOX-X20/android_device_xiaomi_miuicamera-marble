@@ -12,13 +12,8 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
-    lib_fixup_remove_arch_suffix,
-    lib_fixup_remove_proto_version_suffix,
-    lib_fixup_vendorcompat,
+    lib_fixups,
     lib_fixups_user_type,
-    libs_clang_rt_ubsan,
-    libs_proto_3_9_1,
-    libs_proto_21_12,
 )
 from extract_utils.main import (
     ExtractUtils,
@@ -33,9 +28,7 @@ def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'system' else None
 
 lib_fixups: lib_fixups_user_type = {
-    libs_clang_rt_ubsan: lib_fixup_remove_arch_suffix,
-    libs_proto_3_9_1: lib_fixup_vendorcompat,
-    libs_proto_21_12: lib_fixup_remove_proto_version_suffix,
+    **lib_fixups,
     (
         'vendor.xiaomi.hardware.campostproc@1.0',
     ): lib_fixup_system_suffix,
